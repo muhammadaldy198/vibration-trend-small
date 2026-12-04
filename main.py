@@ -1,8 +1,7 @@
 import os
-i,o=[os.getenv(f'MAKEFUN_{s}_DIR','/'+s.lower())+'/'for s in('INPUT','OUTPUT')];f=os.listdir(i)[0]
-t,v=eval(open(i+f).read()).values()
-m=sorted(v)[len(v)//2]/2;t,v=zip(*[q for q in zip(t,v)if q[1]>m])
-k=len(v)//4;b,c,d=[sum(v[j:k+j])for j in(k,2*k,3*k)]
-x=(1+3*(d>1.2*b)-(d>1.3*c)+(c>1.4*d))*(k>7)
-a=t[sum(y<1.2*b/k for y in v)]if x>1 else'null'
-open(o+f[:-3]+'.out','w').write(f'{{"label":"{"insufficient_data no_change spike_recovery sustained_rise step_stable".split()[x]}","onset_time":{a}}}')
+f,*_=os.listdir(i:=os.getenv('MAKEFUN_INPUT_DIR','/input'))
+t,v=eval(next(open(i+'/'+f))).values()
+t,y=zip(*[p for p in zip(t,v)if p[1]>sorted(v)[len(v)//2]/2])
+k=len(y)//4
+b,c,d=[sum(y[p*k:][:k])for p in(1,2,3)]
+open(os.getenv('MAKEFUN_OUTPUT_DIR','/output')+'/'+f[:-2]+'out','w').write('{"label":"%s","onset_time":%s}'%('insufficient_data no_change spike_recovery sustained_rise step_stable'.split()[i:=(1+3*(d>1.2*b)-(d>1.3*c)+(c>1.4*d))*(k>7)],(t[sum(p*k<1.2*b for p in y)-1],'null')[i<2]))
